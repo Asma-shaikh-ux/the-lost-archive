@@ -328,16 +328,3 @@ function checkSecondAnswer(answer) {
     feedback.style.color = "#f0a58b";
   }
 }
-
-  const feedback = document.getElementById("feedback");
-
-  if (answer === 9999.5) {
-    feedback.innerHTML =
-      "Correct! The legend says 9,999½ rooms. Your first record has been recovered!";
-    feedback.style.color = "#e8c98e";
-  } else {
-    feedback.innerHTML =
-      "Not quite, explorer. Think about the Jade Emperor's heavenly palace!";
-    feedback.style.color = "#f0a58b";
-  }
-}
