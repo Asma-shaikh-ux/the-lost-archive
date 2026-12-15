@@ -149,3 +149,91 @@ function drawParticles() {
 function windowResized() {
   resizeCanvas(windowWidth, windowHeight);
 }
+let adventureStarted = false;
+
+function beginAdventure() {
+  adventureStarted = true;
+
+  document.querySelector(".intro").innerHTML = `
+    <p class="eyebrow">RECORD ZERO · THE BEGINNING</p>
+
+    <h1>The Journey Begins</h1>
+
+    <p class="subtitle">
+      An old map has been discovered.
+      Five forgotten records are scattered
+      across the ancient world.
+
+      <br><br>
+
+      Your task is to find them,
+      solve their mysteries,
+      and restore the Lost Archive.
+    </p>
+
+    <button onclick="openFirstRecord()">
+      Explore the Map
+    </button>
+  `;
+}
+
+function openFirstRecord() {
+  document.querySelector(".intro").innerHTML = `
+    <p class="eyebrow">RECORD I · CHINA</p>
+
+    <h1>The Imperial Mystery</h1>
+
+    <p class="subtitle">
+      In the heart of Beijing stands an ancient
+      imperial palace.
+
+      <br><br>
+
+      Legend says its number of rooms was chosen
+      for a very unusual reason.
+
+      <br><br>
+
+      Are you ready to investigate?
+    </p>
+
+    <button onclick="showFirstPuzzle()">
+      Investigate
+    </button>
+  `;
+}
+
+function showFirstPuzzle() {
+  document.querySelector(".intro").innerHTML = `
+    <p class="eyebrow">FIRST INVESTIGATION</p>
+
+    <h1>The Forbidden City</h1>
+
+    <p class="subtitle">
+      According to a famous legend,
+      how many rooms does the Forbidden City have?
+    </p>
+
+    <div class="answers">
+      <button onclick="checkAnswer(10000)">10,000</button>
+      <button onclick="checkAnswer(9999.5)">9,999½</button>
+      <button onclick="checkAnswer(8888)">8,888</button>
+    </div>
+
+    <p id="feedback"></p>
+  `;
+}
+
+function checkAnswer(answer) {
+  const feedback = document.getElementById("feedback");
+
+  if (answer === 9999.5) {
+    feedback.innerHTML =
+      "Correct! The legend says 9,999½ rooms. Your first record has been recovered!";
+    feedback.style.color = "#e8c98e";
+  } else {
+    feedback.innerHTML =
+      "Not quite, explorer. Think about the Jade Emperor's heavenly palace!";
+    feedback.style.color = "#f0a58b";
+  }
+}
