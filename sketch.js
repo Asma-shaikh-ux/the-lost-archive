@@ -547,7 +547,7 @@ function openFinalNote() {
         font-size: 19px;
         line-height: 1.8;
       ">
-        Dear You,
+        Dear Ali <3,
         <br><br>
 
         If you've made it all the way here, then I suppose
