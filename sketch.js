@@ -1,4 +1,5 @@
 
+
 let stars = [];
 let particles = [];
 
@@ -33,7 +34,7 @@ function setup() {
 function draw() {
   clear();
 
-  // Soft golden glow
+  // Golden background glow
   noStroke();
 
   for (let i = 0; i < 8; i++) {
@@ -63,9 +64,9 @@ function draw() {
   }
 }
 
-// ------------------------------------
+// ====================================
 // OPENING
-// ------------------------------------
+// ====================================
 
 function beginAdventure() {
   document.getElementById("game-screen").innerHTML = `
@@ -93,9 +94,9 @@ function beginAdventure() {
   `;
 }
 
-// ------------------------------------
+// ====================================
 // RECORD I: THE IMPERIAL SECRET
-// ------------------------------------
+// ====================================
 
 function openFirstRecord() {
   document.getElementById("game-screen").innerHTML = `
@@ -184,14 +185,16 @@ function checkFirstAnswer(answer) {
         Perhaps try looking beyond material things.
       </p>
 
-      <button onclick="showFirstPuzzle()">Try Again</button>
+      <button onclick="showFirstPuzzle()">
+        Try Again
+      </button>
     `;
   }
 }
 
-// ------------------------------------
+// ====================================
 // RECORD II: THE SUN GOD'S SECRET
-// ------------------------------------
+// ====================================
 
 function openSecondRecord() {
   document.getElementById("game-screen").innerHTML = `
@@ -226,13 +229,19 @@ function showSecondPuzzle() {
       and its journey across the sky?
     </p>
 
-    <button onclick="checkSecondAnswer('anubis')">Anubis</button>
+    <button onclick="checkSecondAnswer('anubis')">
+      Anubis
+    </button>
     <br><br>
 
-    <button onclick="checkSecondAnswer('ra')">Ra</button>
+    <button onclick="checkSecondAnswer('ra')">
+      Ra
+    </button>
     <br><br>
 
-    <button onclick="checkSecondAnswer('osiris')">Osiris</button>
+    <button onclick="checkSecondAnswer('osiris')">
+      Osiris
+    </button>
   `;
 }
 
@@ -270,14 +279,16 @@ function checkSecondAnswer(answer) {
         Which god does the scroll describe?
       </p>
 
-      <button onclick="showSecondPuzzle()">Try Again</button>
+      <button onclick="showSecondPuzzle()">
+        Try Again
+      </button>
     `;
   }
 }
 
-// ------------------------------------
+// ====================================
 // RECORD III: THE FORGOTTEN TOMB
-// ------------------------------------
+// ====================================
 
 function openThirdRecord() {
   document.getElementById("game-screen").innerHTML = `
@@ -310,11 +321,10 @@ function showThirdPuzzle() {
     <h1>A Hidden Favourite</h1>
 
     <p class="subtitle">
-      Choose the answer that best completes
-      the archivist's thought:
+      Sometimes, the most interesting discoveries
+      are the ones you never expected to make.
       <br><br>
-      "Sometimes, the most interesting discoveries
-      are the ones you never expected to make."
+      What does the archivist value most?
     </p>
 
     <button onclick="checkThirdAnswer('gold')">
@@ -368,14 +378,16 @@ function checkThirdAnswer(answer) {
         Look for the meaning behind the discovery.
       </p>
 
-      <button onclick="showThirdPuzzle()">Try Again</button>
+      <button onclick="showThirdPuzzle()">
+        Try Again
+      </button>
     `;
   }
 }
 
-// ------------------------------------
+// ====================================
 // RECORD IV: THE HUNTER'S JOURNAL
-// ------------------------------------
+// ====================================
 
 function openFourthRecord() {
   document.getElementById("game-screen").innerHTML = `
@@ -464,14 +476,16 @@ function checkFourthAnswer(answer) {
         The journal suggests looking for the creature's weakness.
       </p>
 
-      <button onclick="showFourthPuzzle()">Try Again</button>
+      <button onclick="showFourthPuzzle()">
+        Try Again
+      </button>
     `;
   }
 }
 
-// ------------------------------------
+// ====================================
 // RECORD V: THE UNWRITTEN CHAPTER
-// ------------------------------------
+// ====================================
 
 function openFifthRecord() {
   document.getElementById("game-screen").innerHTML = `
@@ -498,10 +512,9 @@ function openFifthRecord() {
   `;
 }
 
-// ------------------------------------
-// FINAL REVEAL NOTE
-// ------------------------------------
-
+// ====================================
+// FINAL REVEAL: THE LETTER
+// ====================================
 
 function openFinalNote() {
   document.getElementById("game-screen").innerHTML = `
@@ -600,7 +613,7 @@ function openFinalNote() {
         <br><br>
 
         Until our next conversation (whenever that may be,
-        considering your reply schedule),
+        also Happy New Year!! <3),
         <br><br>
 
         With warmth,
@@ -619,10 +632,9 @@ function openFinalNote() {
   `;
 }
 
-
-// ------------------------------------
+// ====================================
 // RESTART
-// ------------------------------------
+// ====================================
 
 function restartAdventure() {
   document.getElementById("game-screen").innerHTML = `
@@ -646,69 +658,11 @@ function restartAdventure() {
   `;
 }
 
-// ------------------------------------
+// ====================================
 // RESPONSIVE CANVAS
-// ------------------------------------
+// ====================================
 
 function windowResized() {
   resizeCanvas(windowWidth, windowHeight);
 }
 
-function restartAdventure() {
-  document.getElementById("game-screen").innerHTML = `
-    <p class="eyebrow">AN EXPLORER'S JOURNAL</p>
-
-    <h1>The Lost Archive</h1>
-
-    <p class="subtitle">
-      Five forgotten records.
-      Countless untold stories.
-      One journey waiting to begin.
-    </p>
-
-    <button onclick="beginAdventure()">
-      Begin Your Journey
-    </button>
-
-    <p class="footer-note">
-      Some discoveries are worth the journey.
-    </p>
-  `;
-}
-
-// ------------------------------------
-// RESPONSIVE CANVAS
-// ------------------------------------
-
-function windowResized() {
-  resizeCanvas(windowWidth, windowHeight);
-}
-
-function checkSecondAnswer(answer) {
-  const feedback = document.getElementById("feedback");
-
-  if (answer === "Ra") {
-    document.querySelector(".intro").innerHTML = `
-      <p class="eyebrow">RECORD II · RECOVERED</p>
-
-      <h1>The Light Returns</h1>
-
-      <p class="subtitle">
-        Correct! Ra is the ancient Egyptian Sun god.
-
-        <br><br>
-
-        Two records recovered.
-        Three mysteries remain.
-      </p>
-
-      <button onclick="alert('More discoveries are coming soon, Explorer!')">
-        Continue Exploring
-      </button>
-    `;
-  } else {
-    feedback.innerHTML =
-      "Not quite! Think of the god associated with the Sun and creation.";
-    feedback.style.color = "#f0a58b";
-  }
-}
