@@ -224,7 +224,111 @@ function showFirstPuzzle() {
   `;
 }
 
+
 function checkAnswer(answer) {
+  const feedback = document.getElementById("feedback");
+
+  if (answer === 9999.5) {
+    document.querySelector(".intro").innerHTML = `
+      <p class="eyebrow">RECORD I · RECOVERED</p>
+
+      <h1>Well Done, Explorer!</h1>
+
+      <p class="subtitle">
+        Correct! According to legend, the Forbidden City
+        has 9,999½ rooms.
+
+        <br><br>
+
+        The first record has been recovered.
+        But another mystery is waiting...
+      </p>
+
+      <button onclick="openSecondRecord()">
+        Discover the Next Record
+      </button>
+    `;
+  } else {
+    feedback.innerHTML =
+      "Not quite, explorer. Think about the Jade Emperor's heavenly palace!";
+    feedback.style.color = "#f0a58b";
+  }
+}
+
+function openSecondRecord() {
+  document.querySelector(".intro").innerHTML = `
+    <p class="eyebrow">RECORD II · EGYPT</p>
+
+    <h1>The Sun God's Secret</h1>
+
+    <p class="subtitle">
+      An ancient Egyptian temple holds another secret.
+
+      <br><br>
+
+      Among the many gods of ancient Egypt,
+      one was worshipped as the god of the Sun.
+
+      <br><br>
+
+      Can you identify him?
+    </p>
+
+    <button onclick="showSecondPuzzle()">
+      Examine the Inscription
+    </button>
+  `;
+}
+
+function showSecondPuzzle() {
+  document.querySelector(".intro").innerHTML = `
+    <p class="eyebrow">SECOND INVESTIGATION</p>
+
+    <h1>The Sun God</h1>
+
+    <p class="subtitle">
+      Which Egyptian god is associated with the Sun?
+    </p>
+
+    <div class="answers">
+      <button onclick="checkSecondAnswer('Anubis')">Anubis</button>
+      <button onclick="checkSecondAnswer('Ra')">Ra</button>
+      <button onclick="checkSecondAnswer('Osiris')">Osiris</button>
+    </div>
+
+    <p id="feedback"></p>
+  `;
+}
+
+function checkSecondAnswer(answer) {
+  const feedback = document.getElementById("feedback");
+
+  if (answer === "Ra") {
+    document.querySelector(".intro").innerHTML = `
+      <p class="eyebrow">RECORD II · RECOVERED</p>
+
+      <h1>The Light Returns</h1>
+
+      <p class="subtitle">
+        Correct! Ra is the ancient Egyptian Sun god.
+
+        <br><br>
+
+        Two records recovered.
+        Three mysteries remain.
+      </p>
+
+      <button onclick="alert('More discoveries are coming soon, Explorer!')">
+        Continue Exploring
+      </button>
+    `;
+  } else {
+    feedback.innerHTML =
+      "Not quite! Think of the god associated with the Sun and creation.";
+    feedback.style.color = "#f0a58b";
+  }
+}
+
   const feedback = document.getElementById("feedback");
 
   if (answer === 9999.5) {
