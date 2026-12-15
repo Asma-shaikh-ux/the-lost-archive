@@ -618,7 +618,7 @@ function openFinalNote() {
 
         With warmth,
         <br>
-        <strong>The Archivist ♡</strong>
+        <strong>The Archivist ♡(also i'm not a nerd nor a kidd )</strong>
       </p>
     </div>
 
