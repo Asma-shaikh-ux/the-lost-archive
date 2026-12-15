@@ -1,6 +1,6 @@
 
 let stars = [];
-let floatingParticles = [];
+let particles = [];
 
 function setup() {
   let canvas = createCanvas(windowWidth, windowHeight);
@@ -10,294 +10,678 @@ function setup() {
     stars.push({
       x: random(width),
       y: random(height),
-      size: random(1, 3)
+      size: random(1, 3),
+      alpha: random(80, 220)
     });
   }
 
   for (let i = 0; i < 35; i++) {
-    floatingParticles.push({
+    particles.push({
       x: random(width),
       y: random(height),
-      speed: random(0.2, 0.8)
+      size: random(2, 5),
+      speed: random(0.2, 0.7),
+      alpha: random(50, 150)
     });
   }
+
+  document
+    .getElementById("startButton")
+    .addEventListener("click", beginAdventure);
 }
 
 function draw() {
-  background(24, 39, 43);
+  clear();
 
-  drawSky();
-  drawMountains();
-  drawForest();
-  drawMap();
-  drawParticles();
-}
-
-function drawSky() {
+  // Soft golden glow
   noStroke();
 
-  for (let y = 0; y < height; y++) {
-    let c = lerpColor(
-      color(25, 42, 53),
-      color(65, 76, 59),
-      y / height
-    );
-
-    stroke(c);
-    line(0, y, width, y);
+  for (let i = 0; i < 8; i++) {
+    fill(190, 151, 87, 5);
+    ellipse(width / 2, height / 2, 250 + i * 75);
   }
 
-  noStroke();
-
+  // Twinkling stars
   for (let star of stars) {
-    fill(235, 215, 168, random(100, 220));
+    let flicker = sin(frameCount * 0.03 + star.x) * 50;
+
+    fill(230, 213, 174, star.alpha + flicker);
     circle(star.x, star.y, star.size);
   }
-}
 
-function drawMountains() {
-  noStroke();
-
-  fill(48, 65, 65);
-  triangle(0, height * 0.65,
-           width * 0.28, height * 0.22,
-           width * 0.55, height * 0.65);
-
-  fill(39, 57, 56);
-  triangle(width * 0.35, height * 0.65,
-           width * 0.72, height * 0.18,
-           width, height * 0.65);
-
-  fill(79, 91, 62);
-  rect(0, height * 0.65, width, height * 0.35);
-}
-
-function drawForest() {
-  noStroke();
-
-  for (let i = 0; i < width; i += 35) {
-    let h = random(45, 100);
-
-    fill(24, 48, 39);
-    triangle(
-      i, height * 0.75,
-      i + 18, height * 0.75 - h,
-      i + 36, height * 0.75
-    );
-  }
-}
-
-function drawMap() {
-  push();
-
-  translate(width / 2, height * 0.72);
-
-  let mapWidth = min(width * 0.65, 650);
-  let mapHeight = min(height * 0.25, 190);
-
-  fill(180, 148, 97);
-  stroke(231, 201, 145);
-  strokeWeight(2);
-
-  rectMode(CENTER);
-  rect(0, 0, mapWidth, mapHeight, 12);
-
-  noStroke();
-  fill(76, 65, 47);
-
-  textAlign(CENTER, CENTER);
-  textSize(17);
-  text("THE FORGOTTEN LANDS", 0, -mapHeight * 0.32);
-
-  stroke(107, 82, 52);
-  strokeWeight(2);
-  noFill();
-
-  beginShape();
-  vertex(-mapWidth * 0.35, mapHeight * 0.15);
-  vertex(-mapWidth * 0.18, -mapHeight * 0.05);
-  vertex(0, mapHeight * 0.12);
-  vertex(mapWidth * 0.18, -mapHeight * 0.08);
-  vertex(mapWidth * 0.35, mapHeight * 0.15);
-  endShape();
-
-  noStroke();
-  fill(92, 65, 37);
-  circle(-mapWidth * 0.3, mapHeight * 0.12, 10);
-  circle(0, mapHeight * 0.12, 10);
-  circle(mapWidth * 0.3, mapHeight * 0.12, 10);
-
-  pop();
-}
-
-function drawParticles() {
-  noStroke();
-
-  for (let p of floatingParticles) {
-    fill(235, 211, 157, 100);
-    circle(p.x, p.y, 3);
+  // Floating golden particles
+  for (let p of particles) {
+    fill(211, 174, 107, p.alpha);
+    circle(p.x, p.y, p.size);
 
     p.y -= p.speed;
 
-    if (p.y < 0) {
-      p.y = height;
+    if (p.y < -10) {
+      p.y = height + 10;
       p.x = random(width);
     }
   }
 }
 
-function windowResized() {
-  resizeCanvas(windowWidth, windowHeight);
-}
-let adventureStarted = false;
+// ------------------------------------
+// OPENING
+// ------------------------------------
 
 function beginAdventure() {
-  adventureStarted = true;
+  document.getElementById("game-screen").innerHTML = `
+    <p class="eyebrow">THE ARCHIVE HAS AWAKENED</p>
 
-  document.querySelector(".intro").innerHTML = `
-    <p class="eyebrow">RECORD ZERO · THE BEGINNING</p>
-
-    <h1>The Journey Begins</h1>
+    <h1>An Invitation</h1>
 
     <p class="subtitle">
-      An old map has been discovered.
-      Five forgotten records are scattered
-      across the ancient world.
-
+      Somewhere beyond the pages of forgotten history,
+      an old archive waits to be discovered.
       <br><br>
-
-      Your task is to find them,
-      solve their mysteries,
-      and restore the Lost Archive.
+      Five records have been lost.
+      Their secrets remain untouched.
+      <br><br>
+      And someone has left you a message...
     </p>
 
     <button onclick="openFirstRecord()">
-      Explore the Map
+      Enter the Archive
     </button>
+
+    <p class="footer-note">
+      Every mystery begins with a single discovery.
+    </p>
   `;
 }
 
-function openFirstRecord() {
-  document.querySelector(".intro").innerHTML = `
-    <p class="eyebrow">RECORD I · CHINA</p>
+// ------------------------------------
+// RECORD I: THE IMPERIAL SECRET
+// ------------------------------------
 
-    <h1>The Imperial Mystery</h1>
+function openFirstRecord() {
+  document.getElementById("game-screen").innerHTML = `
+    <p class="eyebrow">RECORD I — THE IMPERIAL SECRET</p>
+
+    <h1>The Forbidden Palace</h1>
 
     <p class="subtitle">
-      In the heart of Beijing stands an ancient
-      imperial palace.
-
+      In the heart of ancient Beijing stands a palace
+      filled with centuries of secrets.
       <br><br>
-
-      Legend says its number of rooms was chosen
-      for a very unusual reason.
-
+      Legend tells of 9,999½ rooms.
+      The missing half was said to belong to heaven itself.
       <br><br>
-
-      Are you ready to investigate?
+      But something unusual has been written
+      in the margin of this record...
     </p>
 
     <button onclick="showFirstPuzzle()">
-      Investigate
+      Examine the Clue
     </button>
   `;
 }
 
 function showFirstPuzzle() {
-  document.querySelector(".intro").innerHTML = `
-    <p class="eyebrow">FIRST INVESTIGATION</p>
+  document.getElementById("game-screen").innerHTML = `
+    <p class="eyebrow">A MESSAGE IN THE MARGINS</p>
 
-    <h1>The Forbidden City</h1>
+    <h1>The First Clue</h1>
 
     <p class="subtitle">
-      According to a famous legend,
-      how many rooms does the Forbidden City have?
+      "Some discoveries are not found in ancient rooms.
+      Sometimes, they happen when a conversation
+      makes you forget how quickly time passes."
+      <br><br>
+      What does the archivist believe is worth preserving?
     </p>
 
-    <div class="answers">
-      <button onclick="checkAnswer(10000)">10,000</button>
-      <button onclick="checkAnswer(9999.5)">9,999½</button>
-      <button onclick="checkAnswer(8888)">8,888</button>
-    </div>
+    <button onclick="checkFirstAnswer('treasure')">
+      A hidden treasure
+    </button>
+    <br><br>
 
-    <p id="feedback"></p>
+    <button onclick="checkFirstAnswer('conversation')">
+      A good conversation
+    </button>
+    <br><br>
+
+    <button onclick="checkFirstAnswer('crown')">
+      An emperor's crown
+    </button>
   `;
 }
 
+function checkFirstAnswer(answer) {
+  if (answer === "conversation") {
+    document.getElementById("game-screen").innerHTML = `
+      <p class="eyebrow">RECORD I RECOVERED</p>
 
-function checkAnswer(answer) {
-  const feedback = document.getElementById("feedback");
-
-  if (answer === 9999.5) {
-    document.querySelector(".intro").innerHTML = `
-      <p class="eyebrow">RECORD I · RECOVERED</p>
-
-      <h1>Well Done, Explorer!</h1>
+      <h1>A Small Discovery</h1>
 
       <p class="subtitle">
-        Correct! According to legend, the Forbidden City
-        has 9,999½ rooms.
-
+        Correct.
         <br><br>
-
-        The first record has been recovered.
-        But another mystery is waiting...
+        The archivist has written:
+        <br><br>
+        "Strange, isn't it? Some conversations
+        become memories before you even realise it."
+        <br><br>
+        One record has been restored.
+        Four remain hidden.
       </p>
 
       <button onclick="openSecondRecord()">
-        Discover the Next Record
+        Continue Exploring
       </button>
     `;
   } else {
-    feedback.innerHTML =
-      "Not quite, explorer. Think about the Jade Emperor's heavenly palace!";
-    feedback.style.color = "#f0a58b";
+    document.getElementById("game-screen").innerHTML = `
+      <p class="eyebrow">NOT QUITE</p>
+
+      <h1>Look Closer</h1>
+
+      <p class="subtitle">
+        The answer is hidden in the archivist's words.
+        Perhaps try looking beyond material things.
+      </p>
+
+      <button onclick="showFirstPuzzle()">Try Again</button>
+    `;
   }
 }
 
-function openSecondRecord() {
-  document.querySelector(".intro").innerHTML = `
-    <p class="eyebrow">RECORD II · EGYPT</p>
+// ------------------------------------
+// RECORD II: THE SUN GOD'S SECRET
+// ------------------------------------
 
-    <h1>The Sun God's Secret</h1>
+function openSecondRecord() {
+  document.getElementById("game-screen").innerHTML = `
+    <p class="eyebrow">RECORD II — THE SUN GOD'S SECRET</p>
+
+    <h1>The Egyptian Scroll</h1>
 
     <p class="subtitle">
-      An ancient Egyptian temple holds another secret.
-
+      An ancient scroll has been discovered beneath
+      the sands of Egypt.
       <br><br>
-
-      Among the many gods of ancient Egypt,
-      one was worshipped as the god of the Sun.
-
+      Its faded illustrations show a great sun
+      travelling across the sky.
       <br><br>
-
-      Can you identify him?
+      The next secret belongs to the god of the sun.
     </p>
 
     <button onclick="showSecondPuzzle()">
-      Examine the Inscription
+      Unroll the Scroll
     </button>
   `;
 }
 
 function showSecondPuzzle() {
-  document.querySelector(".intro").innerHTML = `
-    <p class="eyebrow">SECOND INVESTIGATION</p>
+  document.getElementById("game-screen").innerHTML = `
+    <p class="eyebrow">AN ANCIENT RIDDLE</p>
 
     <h1>The Sun God</h1>
 
     <p class="subtitle">
-      Which Egyptian god is associated with the Sun?
+      Which Egyptian god was associated with the sun
+      and its journey across the sky?
     </p>
 
-    <div class="answers">
-      <button onclick="checkSecondAnswer('Anubis')">Anubis</button>
-      <button onclick="checkSecondAnswer('Ra')">Ra</button>
-      <button onclick="checkSecondAnswer('Osiris')">Osiris</button>
+    <button onclick="checkSecondAnswer('anubis')">Anubis</button>
+    <br><br>
+
+    <button onclick="checkSecondAnswer('ra')">Ra</button>
+    <br><br>
+
+    <button onclick="checkSecondAnswer('osiris')">Osiris</button>
+  `;
+}
+
+function checkSecondAnswer(answer) {
+  if (answer === "ra") {
+    document.getElementById("game-screen").innerHTML = `
+      <p class="eyebrow">RECORD II RECOVERED</p>
+
+      <h1>A Brighter Discovery</h1>
+
+      <p class="subtitle">
+        Correct. The sun belongs to Ra.
+        <br><br>
+        The archivist has added another note:
+        <br><br>
+        "Some people have a way of making
+        even an ordinary day feel a little brighter."
+        <br><br>
+        Two records restored.
+        Three remain.
+      </p>
+
+      <button onclick="openThirdRecord()">
+        Continue Exploring
+      </button>
+    `;
+  } else {
+    document.getElementById("game-screen").innerHTML = `
+      <p class="eyebrow">NOT QUITE</p>
+
+      <h1>Consult the Scroll</h1>
+
+      <p class="subtitle">
+        Think of the great sun travelling across the sky.
+        Which god does the scroll describe?
+      </p>
+
+      <button onclick="showSecondPuzzle()">Try Again</button>
+    `;
+  }
+}
+
+// ------------------------------------
+// RECORD III: THE FORGOTTEN TOMB
+// ------------------------------------
+
+function openThirdRecord() {
+  document.getElementById("game-screen").innerHTML = `
+    <p class="eyebrow">RECORD III — THE FORGOTTEN TOMB</p>
+
+    <h1>Buried Secrets</h1>
+
+    <p class="subtitle">
+      Deep beneath an ancient landscape,
+      an unopened tomb has been discovered.
+      <br><br>
+      Its walls are covered in symbols,
+      maps and stories left behind by another age.
+      <br><br>
+      The archivist has left a question:
+      <br><br>
+      "What makes a discovery truly unforgettable?"
+    </p>
+
+    <button onclick="showThirdPuzzle()">
+      Investigate the Tomb
+    </button>
+  `;
+}
+
+function showThirdPuzzle() {
+  document.getElementById("game-screen").innerHTML = `
+    <p class="eyebrow">THE ARCHAEOLOGIST'S QUESTION</p>
+
+    <h1>A Hidden Favourite</h1>
+
+    <p class="subtitle">
+      Choose the answer that best completes
+      the archivist's thought:
+      <br><br>
+      "Sometimes, the most interesting discoveries
+      are the ones you never expected to make."
+    </p>
+
+    <button onclick="checkThirdAnswer('gold')">
+      Finding something valuable
+    </button>
+    <br><br>
+
+    <button onclick="checkThirdAnswer('unexpected')">
+      Finding something unexpectedly meaningful
+    </button>
+    <br><br>
+
+    <button onclick="checkThirdAnswer('fame')">
+      Becoming famous for the discovery
+    </button>
+  `;
+}
+
+function checkThirdAnswer(answer) {
+  if (answer === "unexpected") {
+    document.getElementById("game-screen").innerHTML = `
+      <p class="eyebrow">RECORD III RECOVERED</p>
+
+      <h1>The Unexpected</h1>
+
+      <p class="subtitle">
+        Correct.
+        <br><br>
+        The archivist has written:
+        <br><br>
+        "Not every favourite thing is something
+        you went looking for.
+        Sometimes, it simply finds its way into your story."
+        <br><br>
+        Three records restored.
+        Two remain.
+      </p>
+
+      <button onclick="openFourthRecord()">
+        Follow the Trail
+      </button>
+    `;
+  } else {
+    document.getElementById("game-screen").innerHTML = `
+      <p class="eyebrow">THE TOMB REMAINS SEALED</p>
+
+      <h1>Think Again</h1>
+
+      <p class="subtitle">
+        The archivist is not interested in gold or fame.
+        Look for the meaning behind the discovery.
+      </p>
+
+      <button onclick="showThirdPuzzle()">Try Again</button>
+    `;
+  }
+}
+
+// ------------------------------------
+// RECORD IV: THE HUNTER'S JOURNAL
+// ------------------------------------
+
+function openFourthRecord() {
+  document.getElementById("game-screen").innerHTML = `
+    <p class="eyebrow">RECORD IV — THE HUNTER'S JOURNAL</p>
+
+    <h1>Things That Go Bump</h1>
+
+    <p class="subtitle">
+      A hunter's journal has been recovered.
+      Its pages contain strange creatures,
+      forgotten legends and unusual investigations.
+      <br><br>
+      One particular entry has been underlined:
+      <br><br>
+      "Never investigate a creature
+      without first learning its weakness."
+    </p>
+
+    <button onclick="showFourthPuzzle()">
+      Open the Journal
+    </button>
+  `;
+}
+
+function showFourthPuzzle() {
+  document.getElementById("game-screen").innerHTML = `
+    <p class="eyebrow">FIELD NOTES — CLASSIFIED</p>
+
+    <h1>The Hunter's Rule</h1>
+
+    <p class="subtitle">
+      The archivist has discovered an unusual creature.
+      Before confronting it, what should a good hunter do?
+    </p>
+
+    <button onclick="checkFourthAnswer('attack')">
+      Attack immediately
+    </button>
+    <br><br>
+
+    <button onclick="checkFourthAnswer('research')">
+      Research its origins and weaknesses
+    </button>
+    <br><br>
+
+    <button onclick="checkFourthAnswer('ignore')">
+      Pretend it does not exist
+    </button>
+  `;
+}
+
+function checkFourthAnswer(answer) {
+  if (answer === "research") {
+    document.getElementById("game-screen").innerHTML = `
+      <p class="eyebrow">RECORD IV RECOVERED</p>
+
+      <h1>A Hunter's Patience</h1>
+
+      <p class="subtitle">
+        Correct. Research before action.
+        <br><br>
+        The archivist has added a rather suspicious note:
+        <br><br>
+        "A certain someone has mastered the art
+        of disappearing for three to four business days
+        before replying to a message.
+        <br><br>
+        Perhaps even hunters need a little patience."
+        <br><br>
+        Four records restored.
+        One final record remains.
+      </p>
+
+      <button onclick="openFifthRecord()">
+        Unlock the Final Record
+      </button>
+    `;
+  } else {
+    document.getElementById("game-screen").innerHTML = `
+      <p class="eyebrow">DANGEROUS ASSUMPTION</p>
+
+      <h1>Not So Fast</h1>
+
+      <p class="subtitle">
+        Every good investigation begins with research.
+        The journal suggests looking for the creature's weakness.
+      </p>
+
+      <button onclick="showFourthPuzzle()">Try Again</button>
+    `;
+  }
+}
+
+// ------------------------------------
+// RECORD V: THE UNWRITTEN CHAPTER
+// ------------------------------------
+
+function openFifthRecord() {
+  document.getElementById("game-screen").innerHTML = `
+    <p class="eyebrow">RECORD V — THE UNWRITTEN CHAPTER</p>
+
+    <h1>The Final Envelope</h1>
+
+    <p class="subtitle">
+      Four records have been restored.
+      The archive is almost complete.
+      <br><br>
+      But the last document is different.
+      There are no ancient symbols,
+      no hidden tombs and no riddles.
+      <br><br>
+      Only an envelope, sealed by the archivist.
+      <br><br>
+      It has your name on it.
+    </p>
+
+    <button onclick="openFinalNote()">
+      Open the Envelope
+    </button>
+  `;
+}
+
+// ------------------------------------
+// FINAL REVEAL NOTE
+// ------------------------------------
+
+
+function openFinalNote() {
+  document.getElementById("game-screen").innerHTML = `
+    <p class="eyebrow">THE LOST ARCHIVE — COMPLETE</p>
+
+    <h1>A Note From the Archivist</h1>
+
+    <div style="
+      background: #e8dcc0;
+      color: #302b24;
+      padding: 30px 25px;
+      margin: 25px 0;
+      text-align: left;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.25);
+      border: 1px solid #b99b6a;
+      max-height: 55vh;
+      overflow-y: auto;
+    ">
+
+      <p style="
+        font-family: 'Cinzel', serif;
+        font-size: 12px;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+      ">
+        TO YOU, DEAR FRIEND
+      </p>
+
+      <p style="
+        font-size: 19px;
+        line-height: 1.8;
+      ">
+        Dear You,
+        <br><br>
+
+        If you've made it all the way here, then I suppose
+        you've earned a little explanation from the person
+        behind this archive.
+        <br><br>
+
+        I just wanted to say that I've genuinely enjoyed
+        the time we've spent talking, laughing, sharing
+        random thoughts, and exploring little corners
+        of each other's worlds. I'm really grateful that
+        our paths crossed, and even more grateful that
+        I get to call you my friend.
+        <br><br>
+
+        And yes, even though waiting three to four
+        business days for a reply seems to be a customary
+        part of this friendship, I never really minded.
+        Because, honestly, I looked forward to every
+        message. Whether it was a random thought,
+        an interesting theory, a silly joke, or a
+        conversation about something completely
+        unexpected, I enjoyed every bit of it.
+        <br><br>
+
+        I hope there are many more conversations waiting
+        for us. More stories to exchange, more mysteries
+        to investigate, more ridiculous things to laugh
+        about, and more memories we haven't made yet.
+        <br><br>
+
+        But there's something else I want you to know.
+        <br><br>
+
+        Thank you for being there. Thank you for taking
+        the time to explore little parts of my world
+        with me, and for letting me explore yours.
+        Somewhere along the way, without even realising
+        it, our conversations helped me rediscover parts
+        of myself that I thought I'd lost a long time ago.
+        <br><br>
+
+        I had forgotten what it felt like to be
+        comfortable being myself, to enjoy the little
+        things, and to appreciate the person I am.
+        And somehow, through all our conversations,
+        I started finding my way back to her.
+        <br><br>
+
+        I don't know if you realise how much that means
+        to me, but I hope you do.
+        <br><br>
+
+        I'm genuinely glad I got to know you.
+        I don't know what the future holds, but I do
+        hope it holds many more conversations, adventures,
+        and little moments of friendship.
+        <br><br>
+
+        So, thank you. For being you, for being my friend,
+        and for becoming one of those unexpected
+        discoveries I'll always be grateful for.
+        <br><br>
+
+        Until our next conversation (whenever that may be,
+        considering your reply schedule),
+        <br><br>
+
+        With warmth,
+        <br>
+        <strong>The Archivist ♡</strong>
+      </p>
     </div>
 
-    <p id="feedback"></p>
+    <p class="footer-note">
+      Some stories are worth continuing.
+    </p>
+
+    <button onclick="restartAdventure()">
+      Revisit the Archive
+    </button>
   `;
+}
+
+
+// ------------------------------------
+// RESTART
+// ------------------------------------
+
+function restartAdventure() {
+  document.getElementById("game-screen").innerHTML = `
+    <p class="eyebrow">AN EXPLORER'S JOURNAL</p>
+
+    <h1>The Lost Archive</h1>
+
+    <p class="subtitle">
+      Five forgotten records.
+      Countless untold stories.
+      One journey waiting to begin.
+    </p>
+
+    <button onclick="beginAdventure()">
+      Begin Your Journey
+    </button>
+
+    <p class="footer-note">
+      Some discoveries are worth the journey.
+    </p>
+  `;
+}
+
+// ------------------------------------
+// RESPONSIVE CANVAS
+// ------------------------------------
+
+function windowResized() {
+  resizeCanvas(windowWidth, windowHeight);
+}
+
+function restartAdventure() {
+  document.getElementById("game-screen").innerHTML = `
+    <p class="eyebrow">AN EXPLORER'S JOURNAL</p>
+
+    <h1>The Lost Archive</h1>
+
+    <p class="subtitle">
+      Five forgotten records.
+      Countless untold stories.
+      One journey waiting to begin.
+    </p>
+
+    <button onclick="beginAdventure()">
+      Begin Your Journey
+    </button>
+
+    <p class="footer-note">
+      Some discoveries are worth the journey.
+    </p>
+  `;
+}
+
+// ------------------------------------
+// RESPONSIVE CANVAS
+// ------------------------------------
+
+function windowResized() {
+  resizeCanvas(windowWidth, windowHeight);
 }
 
 function checkSecondAnswer(answer) {
