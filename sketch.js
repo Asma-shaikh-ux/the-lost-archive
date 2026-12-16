@@ -516,6 +516,7 @@ function openFifthRecord() {
 // FINAL REVEAL: THE LETTER
 // ====================================
 
+
 function openFinalNote() {
   document.getElementById("game-screen").innerHTML = `
     <p class="eyebrow">THE LOST ARCHIVE — COMPLETE</p>
@@ -540,7 +541,7 @@ function openFinalNote() {
         letter-spacing: 2px;
         margin-bottom: 20px;
       ">
-        TO YOU, DEAR FRIEND
+        TO YOU, DEAR EXPLORER
       </p>
 
       <p style="
@@ -550,75 +551,155 @@ function openFinalNote() {
         Dear Ali <3,
         <br><br>
 
-        If you've made it all the way here, then I suppose
-        you've earned a little explanation from the person
-        behind this archive.
+        Well, look at that. You made it to the end.
         <br><br>
 
-        I just wanted to say that I've genuinely enjoyed
-        the time we've spent talking, laughing, sharing
-        random thoughts, and exploring little corners
-        of each other's worlds. I'm really grateful that
-        our paths crossed, and even more grateful that
-        I get to call you my friend.
+        After all the mysteries, clues, forgotten places,
+        and questionable directions, I suppose you deserve
+        a little explanation from the person behind this archive.
         <br><br>
 
-        And yes, even though waiting three to four
-        business days for a reply seems to be a customary
-        part of this friendship, I never really minded.
-        Because, honestly, I looked forward to every
-        message. Whether it was a random thought,
-        an interesting theory, a silly joke, or a
-        conversation about something completely
-        unexpected, I enjoyed every bit of it.
+        I started putting this together because I wanted
+        to make something you'd enjoy. Something with
+        little references to things you like, a few
+        familiar details, and perhaps some things hidden
+        between the lines.
         <br><br>
 
-        I hope there are many more conversations waiting
-        for us. More stories to exchange, more mysteries
-        to investigate, more ridiculous things to laugh
-        about, and more memories we haven't made yet.
+        But I suppose there's a reason I put so much
+        thought into it.
         <br><br>
 
-        But there's something else I want you to know.
+        You see, I think you're a rather interesting
+        person. And I don't mean that in the usual
+        polite way people say it. I genuinely enjoy
+        the way your mind works, the things you're
+        interested in, the way you can turn an ordinary
+        topic into an unexpectedly interesting conversation,
+        and your particular sense of humour.
         <br><br>
 
-        Thank you for being there. Thank you for taking
-        the time to explore little parts of my world
-        with me, and for letting me explore yours.
-        Somewhere along the way, without even realising
-        it, our conversations helped me rediscover parts
-        of myself that I thought I'd lost a long time ago.
+        There's something nice about discovering how
+        someone sees the world. The little things they
+        notice, the things they're passionate about,
+        the stories they enjoy, and all those details
+        that make them different from everyone else.
         <br><br>
 
-        I had forgotten what it felt like to be
-        comfortable being myself, to enjoy the little
-        things, and to appreciate the person I am.
-        And somehow, through all our conversations,
-        I started finding my way back to her.
+        I suppose I've found myself wanting to discover
+        more of yours.
         <br><br>
 
-        I don't know if you realise how much that means
-        to me, but I hope you do.
+        And somewhere along the way, our conversations
+        became something I genuinely looked forward to.
+        Not necessarily because we always had something
+        important to discuss, but because sometimes
+        talking to you was simply a nice part of my day.
         <br><br>
 
-        I'm genuinely glad I got to know you.
-        I don't know what the future holds, but I do
-        hope it holds many more conversations, adventures,
-        and little moments of friendship.
+        I like the random discussions, the shared interests,
+        the unexpected jokes, and even the conversations
+        that somehow end up going in completely different
+        directions than expected.
         <br><br>
 
-        So, thank you. For being you, for being my friend,
-        and for becoming one of those unexpected
-        discoveries I'll always be grateful for.
+        I also think you deserve to know that I admire
+        certain things about you. Your curiosity,
+        your interests, your individuality, and the
+        way you can be unapologetically yourself.
+        There are little things about a person that
+        make them memorable, and I think you have
+        quite a few of those.
+        <br><br>
+
+        Perhaps you don't always realise how you come
+        across to other people, or how much a simple
+        conversation can mean to someone. But I hope
+        you never underestimate the good things you
+        bring into the lives of the people around you.
+        <br><br>
+
+        And yes, I know this might sound a little
+        sentimental coming from someone who has
+        spent an unreasonable amount of time building
+        a fictional archive. But some things are
+        worth putting into words.
+        <br><br>
+
+        Thank you for being yourself. Thank you for
+        the conversations, the laughs, and for letting
+        me discover little parts of your world.
+        <br><br>
+
+        Somewhere along the way, you also helped me
+        rediscover parts of myself. I started feeling
+        more curious, enjoying the little things,
+        and appreciating moments I might otherwise
+        have overlooked.
+        <br><br>
+
+        I don't know whether you realise it, but
+        getting to know you has been one of those
+        unexpected experiences I'm genuinely glad
+        I didn't miss.
+        <br><br>
+
+        I don't think every connection needs to be
+        explained or given a particular name.
+        Sometimes it's enough to appreciate someone
+        for who they are, enjoy having them around,
+        and quietly hope there will be more moments
+        to share.
+        <br><br>
+
+        Although, there is still one mystery that
+        the archive has failed to solve:
+        <br><br>
+
+        <strong>
+          The legendary three-to-four-business-days
+          reply schedule.
+        </strong>
+        <br><br>
+
+        The investigation remains ongoing...(just kidding, i already understand why this schedule, so dw :).)
+        <br><br>
+
+        Jokes aside, I hope there are more conversations
+        ahead of us. More things to discover, more
+        ridiculous discussions, more shared interests,
+        and perhaps a few more memories that neither
+        of us will have expected to make.
+        <br><br>
+
+        I don't know what the next chapter holds.
+        And honestly, I don't think I need to.
+        I'd rather leave a little room for things
+        to happen naturally.
+        <br><br>
+
+        So, if there's one thing I hope you remember
+        from this little adventure, it's that
+        sometimes people become special to us
+        without ever intending to.
+        <br><br>
+
+        I'm really glad I got to know you :).
         <br><br>
 
         Until our next conversation (whenever that may be,
-        also Happy New Year!! <3),
+        and also, Happy New Year!! <3),
         <br><br>
 
-        With warmth,
-        <br>
-        <strong>The Archivist ♡(also i'm not a nerd nor a kidd )</strong>
+        With warmth, admiration, and a little
+        something the Archivist will leave unexplained (hehe),
+        <br><br>
+
+        <strong>
+          The Archivist ♡
+          <br>
+          (also, I'm not a nerd nor a kid)
+        </strong>
       </p>
     </div>
 
@@ -631,6 +712,7 @@ function openFinalNote() {
     </button>
   `;
 }
+
 
 // ====================================
 // RESTART
