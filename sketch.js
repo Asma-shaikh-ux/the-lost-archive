@@ -517,6 +517,7 @@ function openFifthRecord() {
 // ====================================
 
 
+
 function openFinalNote() {
   document.getElementById("game-screen").innerHTML = `
     <p class="eyebrow">THE LOST ARCHIVE — COMPLETE</p>
@@ -548,7 +549,7 @@ function openFinalNote() {
         font-size: 19px;
         line-height: 1.8;
       ">
-        Dear Ali <3,
+        Dear Ali &lt;3,
         <br><br>
 
         Well, look at that. You made it to the end.
@@ -561,9 +562,8 @@ function openFinalNote() {
 
         I started putting this together because I wanted
         to make something you'd enjoy. Something with
-        little references to things you like, a few
-        familiar details, and perhaps some things hidden
-        between the lines.
+        little references to things you like, familiar details,
+        and perhaps a few things hidden between the lines.
         <br><br>
 
         But I suppose there's a reason I put so much
@@ -571,85 +571,60 @@ function openFinalNote() {
         <br><br>
 
         You see, I think you're a rather interesting
-        person. And I don't mean that in the usual
-        polite way people say it. I genuinely enjoy
-        the way your mind works, the things you're
-        interested in, the way you can turn an ordinary
-        topic into an unexpectedly interesting conversation,
-        and your particular sense of humour.
+        person. I genuinely enjoy the way your mind works,
+        your interests, your particular sense of humour,
+        and how you can turn an ordinary topic into an
+        unexpectedly interesting conversation.
         <br><br>
 
-        There's something nice about discovering how
-        someone sees the world. The little things they
-        notice, the things they're passionate about,
-        the stories they enjoy, and all those details
-        that make them different from everyone else.
+        There's something lovely about discovering how
+        someone sees the world, and I suppose I've found
+        myself wanting to discover more of yours.
         <br><br>
 
-        I suppose I've found myself wanting to discover
-        more of yours.
-        <br><br>
-
-        And somewhere along the way, our conversations
+        Somewhere along the way, our conversations
         became something I genuinely looked forward to.
-        Not necessarily because we always had something
-        important to discuss, but because sometimes
-        talking to you was simply a nice part of my day.
+        I like the random discussions, unexpected jokes,
+        shared interests, and even the conversations
+        that go in completely unexpected directions.
+        Sometimes talking to you is simply a nice part
+        of my day.
         <br><br>
 
-        I like the random discussions, the shared interests,
-        the unexpected jokes, and even the conversations
-        that somehow end up going in completely different
-        directions than expected.
+        I also admire your curiosity, individuality,
+        and the way you can be unapologetically yourself.
+        There are little things about a person that make
+        them memorable, and I think you have quite a few
+        of those.
         <br><br>
 
-        I also think you deserve to know that I admire
-        certain things about you. Your curiosity,
-        your interests, your individuality, and the
-        way you can be unapologetically yourself.
-        There are little things about a person that
-        make them memorable, and I think you have
-        quite a few of those.
+        Thank you for being yourself, for the conversations
+        and laughs, and for letting me discover little
+        parts of your world. Somewhere along the way,
+        you also helped me rediscover parts of myself.
+        I started enjoying the little things again and
+        appreciating moments I might otherwise have overlooked.
         <br><br>
 
-        Perhaps you don't always realise how you come
-        across to other people, or how much a simple
-        conversation can mean to someone. But I hope
-        you never underestimate the good things you
-        bring into the lives of the people around you.
+        I suppose what I'm trying to say is that you've
+        become someone whose presence I appreciate a
+        little more than I probably let on. There's
+        something about getting to know you that makes
+        me curious about what else there is to discover,
+        and I find that rather nice.
         <br><br>
 
-        And yes, I know this might sound a little
-        sentimental coming from someone who has
-        spent an unreasonable amount of time building
-        a fictional archive. But some things are
-        worth putting into words.
+        I don't think I can quite explain it, nor do
+        I think everything needs an explanation. But
+        I hope you know that there's a genuine fondness
+        behind all the little references, the effort,
+        and perhaps even this unnecessarily elaborate archive.
         <br><br>
 
-        Thank you for being yourself. Thank you for
-        the conversations, the laughs, and for letting
-        me discover little parts of your world.
-        <br><br>
-
-        Somewhere along the way, you also helped me
-        rediscover parts of myself. I started feeling
-        more curious, enjoying the little things,
-        and appreciating moments I might otherwise
-        have overlooked.
-        <br><br>
-
-        I don't know whether you realise it, but
-        getting to know you has been one of those
-        unexpected experiences I'm genuinely glad
-        I didn't miss.
-        <br><br>
-
-        I don't think every connection needs to be
-        explained or given a particular name.
-        Sometimes it's enough to appreciate someone
-        for who they are, enjoy having them around,
-        and quietly hope there will be more moments
-        to share.
+        I don't think every connection needs a particular
+        name. Sometimes it's enough to appreciate someone,
+        enjoy having them around, and quietly hope there
+        will be more moments to share.
         <br><br>
 
         Although, there is still one mystery that
@@ -662,33 +637,28 @@ function openFinalNote() {
         </strong>
         <br><br>
 
-        The investigation remains ongoing...(just kidding, i already understand why this schedule, so dw :).)
+        The investigation remains ongoing...(just kidding,
+        i already understand why this schedule, so dw :).)
         <br><br>
 
         Jokes aside, I hope there are more conversations
         ahead of us. More things to discover, more
-        ridiculous discussions, more shared interests,
-        and perhaps a few more memories that neither
-        of us will have expected to make.
+        ridiculous discussions, and perhaps a few
+        unexpected memories along the way.
         <br><br>
 
-        I don't know what the next chapter holds.
-        And honestly, I don't think I need to.
-        I'd rather leave a little room for things
-        to happen naturally.
+        I don't know what the next chapter holds,
+        and honestly, I'd rather leave a little room
+        for things to happen naturally.
         <br><br>
 
-        So, if there's one thing I hope you remember
-        from this little adventure, it's that
-        sometimes people become special to us
-        without ever intending to.
+        I'm genuinely glad our paths crossed. And if
+        I could go back to the beginning, knowing
+        everything I know now, I think I'd still choose
+        to get to know you all over again.
         <br><br>
 
-        I'm really glad I got to know you :).
-        <br><br>
-
-        Until our next conversation (whenever that may be,
-        and also, Happy New Year!! <3),
+        Until our next conversation (whenever that may be),
         <br><br>
 
         With warmth, admiration, and a little
@@ -697,9 +667,10 @@ function openFinalNote() {
 
         <strong>
           The Archivist ♡
-          <br>
-          (also, I'm not a nerd nor a kid)
         </strong>
+        <br><br>
+
+        (also, I'm not a nerd nor a kid)
       </p>
     </div>
 
