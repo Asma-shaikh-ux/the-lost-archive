@@ -518,6 +518,7 @@ function openFifthRecord() {
 
 
 
+
 function openFinalNote() {
   document.getElementById("game-screen").innerHTML = `
     <p class="eyebrow">THE LOST ARCHIVE — COMPLETE</p>
@@ -566,69 +567,93 @@ function openFinalNote() {
         and perhaps a few things hidden between the lines.
         <br><br>
 
-        But I suppose there's a reason I put so much
-        thought into it.
+        I suppose there's also something interesting about
+        getting to know a person beyond the things they
+        casually mention. The little details, the way they
+        think, the things they're curious about, and the
+        unexpected conversations that somehow become memorable.
         <br><br>
 
-        You see, I think you're a rather interesting
-        person. I genuinely enjoy the way your mind works,
-        your interests, your particular sense of humour,
-        and how you can turn an ordinary topic into an
-        unexpectedly interesting conversation.
+        And I think you're quite an interesting person
+        in that regard.
         <br><br>
 
-        There's something lovely about discovering how
-        someone sees the world, and I suppose I've found
-        myself wanting to discover more of yours.
+        I genuinely appreciate your curiosity, your
+        particular sense of humour, your interests,
+        and the way you approach things. You have a way
+        of making even the most ordinary topics unexpectedly
+        interesting. It's always nice discovering how
+        differently another person can look at the same things.
         <br><br>
 
-        Somewhere along the way, our conversations
-        became something I genuinely looked forward to.
-        I like the random discussions, unexpected jokes,
-        shared interests, and even the conversations
-        that go in completely unexpected directions.
-        Sometimes talking to you is simply a nice part
-        of my day.
+        Somewhere along the way, our conversations became
+        a rather enjoyable part of my routine. The random
+        discussions, unexpected jokes, shared interests,
+        and occasionally questionable tangents. It's funny
+        how some conversations can make an otherwise
+        ordinary day a little less ordinary.
         <br><br>
 
-        I also admire your curiosity, individuality,
-        and the way you can be unapologetically yourself.
-        There are little things about a person that make
-        them memorable, and I think you have quite a few
-        of those.
+        I also admire that you have your own way of looking
+        at things. There's something refreshing about people
+        who have their own interests, opinions, and little
+        peculiarities. The things that make someone distinctly
+        themselves are often the things worth remembering.
+        <br><br>
+
+        Speaking of things worth remembering, there's a
+        particular line from one of my favourite dramas
+        that I think is rather beautiful:
+        <br><br>
+
+        <strong>
+          “I like the moon, but the moon doesn't know.”
+        </strong>
+        <br><br>
+
+        I suppose some things are nice even when they're
+        left unsaid. Not everything needs to be announced
+        or explained; sometimes it's enough to appreciate
+        something quietly, from wherever you happen to be.
+        <br><br>
+
+        Anyway, before this starts sounding like an
+        unnecessarily philosophical archive, I should
+        probably get back to the point.
         <br><br>
 
         Thank you for being yourself, for the conversations
-        and laughs, and for letting me discover little
-        parts of your world. Somewhere along the way,
-        you also helped me rediscover parts of myself.
-        I started enjoying the little things again and
-        appreciating moments I might otherwise have overlooked.
+        and laughs, and for sharing little parts of your
+        world with me. Somewhere along the way, I've found
+        myself rediscovering a few things about my own
+        world, too. Enjoying little moments, being curious
+        about things again, and finding amusement in the
+        most unexpected places.
         <br><br>
 
-        I suppose what I'm trying to say is that you've
-        become someone whose presence I appreciate a
-        little more than I probably let on. There's
-        something about getting to know you that makes
-        me curious about what else there is to discover,
-        and I find that rather nice.
+        I think that's one of the nicer things about meeting
+        different people. Without necessarily realising it,
+        they sometimes introduce you to perspectives,
+        interests, or little experiences that stay with you.
         <br><br>
 
-        I don't think I can quite explain it, nor do
-        I think everything needs an explanation. But
-        I hope you know that there's a genuine fondness
-        behind all the little references, the effort,
-        and perhaps even this unnecessarily elaborate archive.
+        And I suppose this archive is my rather elaborate
+        way of saying that I appreciate having gotten to
+        know you. The references, the effort, the little
+        details, and all the questionable amounts of time
+        spent putting this together were intentional.
+        Hopefully, that much is evident.
         <br><br>
 
         I don't think every connection needs a particular
-        name. Sometimes it's enough to appreciate someone,
-        enjoy having them around, and quietly hope there
-        will be more moments to share.
+        name or a grand explanation. Sometimes it's simply
+        nice to have someone you can exchange random thoughts
+        with, share a laugh with, and learn something new
+        from every now and then.
         <br><br>
 
-        Although, there is still one mystery that
-        the archive has failed to solve:
+        Although, there is still one mystery that the
+        archive has failed to solve:
         <br><br>
 
         <strong>
@@ -637,32 +662,33 @@ function openFinalNote() {
         </strong>
         <br><br>
 
-        The investigation remains ongoing...(just kidding,
-        i already understand why this schedule, so dw :).)
+        The investigation remains ongoing...
         <br><br>
 
-        Jokes aside, I hope there are more conversations
-        ahead of us. More things to discover, more
-        ridiculous discussions, and perhaps a few
-        unexpected memories along the way.
+        (Just kidding, I already understand the reasoning
+        behind this schedule, so don't worry :))
         <br><br>
 
-        I don't know what the next chapter holds,
-        and honestly, I'd rather leave a little room
-        for things to happen naturally.
+        Jokes aside, I hope there are plenty more conversations
+        ahead. More interesting discoveries, ridiculous
+        discussions, random recommendations, and perhaps
+        a few more mysteries that neither of us sees coming.
         <br><br>
 
-        I'm genuinely glad our paths crossed. And if
-        I could go back to the beginning, knowing
-        everything I know now, I think I'd still choose
-        to get to know you all over again.
+        As for what comes next, I suppose we'll leave that
+        to time. After all, not every interesting story
+        needs to have its next chapter written in advance.
+        <br><br>
+
+        I'm glad our paths crossed, and I'm glad this
+        little archive found its way to you.
         <br><br>
 
         Until our next conversation (whenever that may be),
         <br><br>
 
-        With warmth, admiration, and a little
-        something the Archivist will leave unexplained (hehe),
+        With warmth, appreciation, and a little something
+        the Archivist will leave unexplained (hehe),
         <br><br>
 
         <strong>
@@ -670,7 +696,7 @@ function openFinalNote() {
         </strong>
         <br><br>
 
-        (also, I'm not a nerd nor a kid)
+        (Also, I'm not a nerd nor a kid.)
       </p>
     </div>
 
@@ -683,6 +709,7 @@ function openFinalNote() {
     </button>
   `;
 }
+
 
 
 // ====================================
