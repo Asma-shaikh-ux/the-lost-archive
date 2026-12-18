@@ -594,7 +594,7 @@ function openFinalNote() {
         ordinary day a little less ordinary.
         <br><br>
 
-        I also admire that you have your own way of looking
+        I admire how you have your own way of looking
         at things. There's something refreshing about people
         who have their own interests, opinions, and little
         peculiarities. The things that make someone distinctly
